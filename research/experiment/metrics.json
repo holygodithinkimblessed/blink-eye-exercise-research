@@ -1,0 +1,318 @@
+{
+  "data_type": "synthetic_only",
+  "seed": 3310,
+  "profiles": 60,
+  "trials": 4320,
+  "frames_per_trial": 60,
+  "simulated_trial_seconds": 3,
+  "classes": [
+    "correct",
+    "partial",
+    "incorrect"
+  ],
+  "features": [
+    "target_error",
+    "range_ratio",
+    "reaction_seconds",
+    "head_rms_radians",
+    "valid_fraction",
+    "target_dwell_fraction",
+    "path_efficiency",
+    "orthogonal_error"
+  ],
+  "split": {
+    "train_profiles": 36,
+    "validation_profiles": 12,
+    "test_profiles": 12,
+    "train_trials": 2592,
+    "validation_trials": 864,
+    "test_trials": 864
+  },
+  "model": "standardized multinomial logistic regression implemented with NumPy",
+  "epochs": 1800,
+  "learning_rate": 0.08,
+  "selected_l2": 0.0001,
+  "validation_candidates": [
+    {
+      "l2": 0.0001,
+      "validation": {
+        "accuracy": 0.9803240740740741,
+        "macro_f1": 0.9803211677071809,
+        "precision": [
+          0.9593220338983051,
+          0.9822064056939501,
+          1.0
+        ],
+        "recall": [
+          0.9826388888888888,
+          0.9583333333333334,
+          1.0
+        ],
+        "f1": [
+          0.9708404802744426,
+          0.9701230228471002,
+          1.0
+        ],
+        "confusion": [
+          [
+            283,
+            5,
+            0
+          ],
+          [
+            12,
+            276,
+            0
+          ],
+          [
+            0,
+            0,
+            288
+          ]
+        ],
+        "n": 864
+      }
+    },
+    {
+      "l2": 0.001,
+      "validation": {
+        "accuracy": 0.9803240740740741,
+        "macro_f1": 0.9803211677071809,
+        "precision": [
+          0.9593220338983051,
+          0.9822064056939501,
+          1.0
+        ],
+        "recall": [
+          0.9826388888888888,
+          0.9583333333333334,
+          1.0
+        ],
+        "f1": [
+          0.9708404802744426,
+          0.9701230228471002,
+          1.0
+        ],
+        "confusion": [
+          [
+            283,
+            5,
+            0
+          ],
+          [
+            12,
+            276,
+            0
+          ],
+          [
+            0,
+            0,
+            288
+          ]
+        ],
+        "n": 864
+      }
+    },
+    {
+      "l2": 0.01,
+      "validation": {
+        "accuracy": 0.9675925925925926,
+        "macro_f1": 0.967563070810291,
+        "precision": [
+          0.9395973154362416,
+          0.9676258992805755,
+          0.9965277777777778
+        ],
+        "recall": [
+          0.9722222222222222,
+          0.9340277777777778,
+          0.9965277777777778
+        ],
+        "f1": [
+          0.9556313993174061,
+          0.9505300353356889,
+          0.9965277777777778
+        ],
+        "confusion": [
+          [
+            280,
+            8,
+            0
+          ],
+          [
+            18,
+            269,
+            1
+          ],
+          [
+            0,
+            1,
+            287
+          ]
+        ],
+        "n": 864
+      }
+    },
+    {
+      "l2": 0.1,
+      "validation": {
+        "accuracy": 0.9108796296296297,
+        "macro_f1": 0.9099559281429735,
+        "precision": [
+          0.8384146341463414,
+          0.9271255060728745,
+          0.9792387543252595
+        ],
+        "recall": [
+          0.9548611111111112,
+          0.7951388888888888,
+          0.9826388888888888
+        ],
+        "f1": [
+          0.8928571428571429,
+          0.8560747663551401,
+          0.9809358752166377
+        ],
+        "confusion": [
+          [
+            275,
+            13,
+            0
+          ],
+          [
+            53,
+            229,
+            6
+          ],
+          [
+            0,
+            5,
+            283
+          ]
+        ],
+        "n": 864
+      }
+    }
+  ],
+  "test": {
+    "accuracy": 0.9733796296296297,
+    "macro_f1": 0.9733549993180323,
+    "precision": [
+      0.9586206896551724,
+      0.9649122807017544,
+      0.9965397923875432
+    ],
+    "recall": [
+      0.9652777777777778,
+      0.9548611111111112,
+      1.0
+    ],
+    "f1": [
+      0.9619377162629758,
+      0.9598603839441537,
+      0.9982668977469671
+    ],
+    "confusion": [
+      [
+        278,
+        10,
+        0
+      ],
+      [
+        12,
+        275,
+        1
+      ],
+      [
+        0,
+        0,
+        288
+      ]
+    ],
+    "n": 864
+  },
+  "baseline": {
+    "accuracy": 0.3333333333333333,
+    "macro_f1": 0.16666666666666666,
+    "precision": [
+      0.3333333333333333,
+      0.0,
+      0.0
+    ],
+    "recall": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "f1": [
+      0.5,
+      0.0,
+      0.0
+    ],
+    "confusion": [
+      [
+        288,
+        0,
+        0
+      ],
+      [
+        288,
+        0,
+        0
+      ],
+      [
+        288,
+        0,
+        0
+      ]
+    ],
+    "n": 864
+  },
+  "stress": {
+    "accuracy": 0.9347222222222222,
+    "macro_f1": 0.9345321167064107,
+    "precision": [
+      0.9537393986121819,
+      0.8692602040816326,
+      0.9883161512027492
+    ],
+    "recall": [
+      0.8590277777777777,
+      0.9465277777777777,
+      0.9986111111111111
+    ],
+    "f1": [
+      0.9039093898428937,
+      0.9062499999999999,
+      0.9934369602763385
+    ],
+    "confusion": [
+      [
+        1237,
+        203,
+        0
+      ],
+      [
+        60,
+        1363,
+        17
+      ],
+      [
+        0,
+        2,
+        1438
+      ]
+    ],
+    "n": 4320
+  },
+  "synthetic_profile_bootstrap_accuracy_95_percentile": [
+    0.9606481481481481,
+    0.9849537037037037
+  ],
+  "limitations": [
+    "Labels are simulator scenario IDs, not independent expert annotations.",
+    "Held-out synthetic profiles still use the same generator.",
+    "Metrics do not establish real-user accuracy or health benefit.",
+    "The trained coefficients are integrated into Blink; reported metrics exclude UI quality guards."
+  ]
+}

@@ -1,0 +1,7 @@
+"use client";
+import {useState,useRef} from 'react';
+import {CheckCircle2,RotateCcw} from 'lucide-react';
+export type ActivityPayload={id:string;kind:string;score:number;duration:number;detail:Record<string,unknown>};
+export function useSave(){const [state,setState]=useState('idle'),[error,setError]=useState('');const pending=useRef<ActivityPayload|null>(null);const save=async(payload?:Omit<ActivityPayload,'id'>)=>{if(payload)pending.current={...payload,id:crypto.randomUUID()};if(!pending.current)return;setState('saving');setError('');try{const r=await fetch('/api/activities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pending.current)});const data:any=await r.json();if(!r.ok)throw new Error(data.error||'저장하지 못했습니다.');setState('saved');}catch(e){setState('error');setError(e instanceof Error?e.message:'저장 오류');}};return{state,error,save,reset:()=>{setState('idle');setError('');pending.current=null;}};}
+export function SaveStatus({save}:{save:ReturnType<typeof useSave>}){return <div className="save-status" aria-live="polite">{save.state==='saved'?<span><CheckCircle2 size={17}/> 활동 기록에 저장했어요.</span>:save.state==='saving'?'기록을 저장하는 중…':save.state==='error'?<><p className="error-message">{save.error}</p><button className="secondary-button" onClick={()=>save.save()}><RotateCcw size={16}/> 다시 저장</button><a className="text-button" href="/signin-with-chatgpt?return_to=/" target="_top">로그인</a></>:null}</div>;}
+
